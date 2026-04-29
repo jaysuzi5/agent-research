@@ -1,0 +1,40 @@
+# .claudeignore — agent_research
+# Token conservation tools project (Python)
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# Lock files
+uv.lock
+poetry.lock
+
+# Secrets
+.env
+.env.*
+
+# Test artifacts
+test-results/
+coverage/
+
+# Databases (MCP router will create these during dev/test)
+*.sqlite
+*.sqlite3
+*.db
+*.db-shm
+*.db-wal
+
+# Logs / usage tracking
+*.log
+~/.claude/usage.log

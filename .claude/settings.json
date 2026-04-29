@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Volumes/Storage/Agents/**)",
+      "Read(//Volumes/Storage/**)"
+    ]
+  }
+}

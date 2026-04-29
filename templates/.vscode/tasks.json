@@ -1,0 +1,61 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Compact Session",
+            "detail": "Copies /compact to clipboard — paste into Claude Code to compress session history",
+            "type": "shell",
+            "command": "printf '/compact' | pbcopy && osascript -e 'display notification \"/compact copied to clipboard — paste into Claude Code\" with title \"Claude Code\" sound name \"Ping\"'",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "silent",
+                "panel": "shared",
+                "close": true
+            }
+        },
+        {
+            "label": "View Token Usage",
+            "detail": "Show the last 50 lines of ~/.claude/usage.log",
+            "type": "shell",
+            "command": "[ -f ~/.claude/usage.log ] && tail -50 ~/.claude/usage.log || echo 'No usage log yet — usage is written on each session stop.'",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "focus": true
+            }
+        },
+        {
+            "label": "New Claude Project",
+            "detail": "Scaffold a new project with Claude Code templates",
+            "type": "shell",
+            "command": "read -p 'Project name: ' name && read -p 'Parent directory [${HOME}/Projects]: ' parent && ~/.claude/scripts/new_project.sh \"$name\" \"${parent:-${HOME}/Projects}\"",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "focus": true
+            }
+        },
+        {
+            "label": "Open ChatGPT",
+            "detail": "Open ChatGPT in the default browser",
+            "type": "shell",
+            "command": "open 'https://chatgpt.com'",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "never"
+            }
+        },
+        {
+            "label": "Open Grok",
+            "detail": "Open Grok (xAI) in the default browser",
+            "type": "shell",
+            "command": "open 'https://grok.com'",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "never"
+            }
+        }
+    ]
+}
